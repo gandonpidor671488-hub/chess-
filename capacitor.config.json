@@ -1,0 +1,8 @@
+{
+  "appId": "com.vantagechess.app",
+  "appName": "Vantage Chess",
+  "webDir": ".",
+  "server": {
+    "androidScheme": "https"
+  }
+}

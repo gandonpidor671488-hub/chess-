@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="Vantage Chess — премиальные браузерные шахматы с ботом и анализом ходов.">
+  <meta property="og:title" content="Vantage Chess — Каждый ход. На шаг впереди.">
+  <meta property="og:description" content="Играй, анализируй и становись сильнее.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Vantage Chess">
+  <meta name="twitter:description" content="Каждый ход. На шаг впереди.">
+  <title>Vantage Chess — Каждый ход. На шаг впереди.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+  <script defer src="script.js"></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Vantage Chess","applicationCategory":"GameApplication","operatingSystem":"Any","description":"Премиальные браузерные шахматы с ботом и анализом партий."}
+  </script>
+</head>
+<body>
+  <div class="read-progress" id="readProgress"></div>
+  <header class="header" id="top">
+    <a class="brand" href="#home" aria-label="Vantage Chess — главная"><span class="brand-mark">V</span><span>VANTAGE<span class="brand-light"> CHESS</span></span></a>
+    <button class="icon-button menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    <nav class="nav" id="mainNav" aria-label="Главная навигация">
+      <a href="#features">Преимущества</a><a href="#levels">Уровни бота</a><a href="#how">Как играть</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">☼</button>
+      <button class="button button-small button-primary" data-open-game>Играть</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="pulse-dot"></span> ШАХМАТЫ НОВОГО УРОВНЯ</div>
+        <h1>Думай глубже.<br><em>Играй точнее.</em></h1>
+        <p class="hero-lead">Твоя следующая партия начинается здесь. Играй против бота, проверяй свои решения и открывай новые стратегические возможности.</p>
+        <div class="hero-actions"><button class="button button-primary" data-open-game>Сыграть сейчас <span>↗</span></button><a class="button button-ghost" href="#how">Как это работает <span>↓</span></a></div>
+        <div class="hero-proof"><div class="avatar-stack"><span>♔</span><span>♞</span><span>♕</span></div><div><strong>Твоя личная шахматная арена</strong><small>Без регистрации и лишних шагов</small></div></div>
+      </div>
+      <div class="hero-art reveal" aria-label="Декоративная шахматная доска">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-board" aria-hidden="true">
+          <div class="hero-board-grid">
+            <span>♜</span><span>♞</span><span>♝</span><span>♛</span><span>♚</span><span>♝</span><span>♞</span><span>♜</span>
+            <span>♟</span><span>♟</span><span>♟</span><span>♟</span><span>♟</span><span>♟</span><span>♟</span><span>♟</span>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <span class="white-piece">♙</span><span class="white-piece">♙</span><span class="white-piece">♙</span><span class="white-piece">♙</span><span class="white-piece">♙</span><span class="white-piece">♙</span><span class="white-piece">♙</span><span class="white-piece">♙</span>
+            <span class="white-piece">♖</span><span class="white-piece">♘</span><span class="white-piece">♗</span><span class="white-piece">♕</span><span class="white-piece">♔</span><span class="white-piece">♗</span><span class="white-piece">♘</span><span class="white-piece">♖</span>
+          </div>
+        </div>
+        <div class="float-card float-card-top"><span class="mini-icon">✦</span><div><b>+2.4</b><small>Оценка позиции</small></div></div>
+        <div class="float-card float-card-bottom"><span class="grade-icon">◆</span><div><b>Блестящий ход</b><small>Точность решений</small></div></div>
+      </div>
+    </section>
+
+    <section class="stats section-wrap reveal">
+      <div><strong data-count="6">0</strong><span>категорий оценки</span></div><div><strong data-count="5">0</strong><span>уровней сложности</span></div><div><strong data-count="2">0</strong><span>стиля фигур</span></div><div><strong>∞</strong><span>возможностей расти</span></div>
+    </section>
+
+    <section class="section section-wrap" id="features">
+      <div class="section-heading reveal"><div class="eyebrow">ПОЧЕМУ VANTAGE</div><h2>Больше, чем просто <em>партия.</em></h2><p>Всё необходимое для игры и развития — в одном спокойном, продуманном пространстве.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card reveal"><span class="feature-symbol">♞</span><h3>Умный соперник</h3><p>Пять уровней сложности — от первых шагов до серьёзного испытания.</p></article>
+        <article class="feature-card reveal"><span class="feature-symbol">⌁</span><h3>Разбор решений</h3><p>Смотри оценку позиции, замечай ошибки и понимай, где партия изменилась.</p></article>
+        <article class="feature-card reveal"><span class="feature-symbol">◇</span><h3>Чистый фокус</h3><p>Ничего лишнего: выразительная доска, ясная типографика и плавные движения.</p></article>
+      </div>
+    </section>
+
+    <section class="section section-wrap how-section" id="how">
+      <div class="section-heading reveal"><div class="eyebrow">ТВОЙ РИТМ</div><h2>Три шага к <em>сильной игре.</em></h2></div>
+      <div class="steps-grid">
+        <article class="step reveal"><span>01</span><h3>Выбери формат</h3><p>Играй с ботом или устрой партию за одним устройством.</p></article>
+        <article class="step reveal"><span>02</span><h3>Сделай свой ход</h3><p>Перетаскивай фигуры или используй удобное управление тапами.</p></article>
+        <article class="step reveal"><span>03</span><h3>Разбери результат</h3><p>Изучай оценку, историю ходов и подсказки движка.</p></article>
+      </div>
+    </section>
+
+    <section class="section section-wrap" id="levels">
+      <div class="section-heading reveal"><div class="eyebrow">НАЙДИ СВОЙ ВЫЗОВ</div><h2>Пять ступеней <em>мастерства.</em></h2><p>Сложность влияет на глубину поиска и выбор хода. Начни с комфортного уровня.</p></div>
+      <div class="levels-grid">
+        <article class="level-card reveal"><span class="level-number">01</span><div class="level-mark">♙</div><h3>Новичок</h3><p>Для знакомства с доской и базовыми идеями.</p><small>Небольшая глубина поиска</small></article>
+        <article class="level-card reveal"><span class="level-number">02</span><div class="level-mark">♘</div><h3>Любитель</h3><p>Спокойный соперник для регулярной практики.</p><small>Умеренный поиск</small></article>
+        <article class="level-card reveal"><span class="level-number">03</span><div class="level-mark">♗</div><h3>Продвинутый</h3><p>Проверит тактику и умение планировать.</p><small>Расширенный поиск</small></article>
+        <article class="level-card reveal"><span class="level-number">04</span><div class="level-mark">♖</div><h3>Эксперт</h3><p>Серьёзный вызов для уверенных игроков.</p><small>Глубокий поиск</small></article>
+        <article class="level-card reveal"><span class="level-number">05</span><div class="level-mark">♕</div><h3>Мастер</h3><p>Максимальная нагрузка на встроенный алгоритм.</p><small>Самый глубокий поиск</small></article>
+      </div>
+    </section>
+
+    <section class="demo-banner section-wrap reveal"><div><div class="eyebrow">ТВОЯ ДОСКА ЖДЁТ</div><h2>Один ход может<br><em>изменить всё.</em></h2><p>Начни партию прямо сейчас — без аккаунта и установки.</p><button class="button button-primary" data-open-game>Открыть шахматы <span>↗</span></button></div><div class="demo-piece">♘</div></section>
+
+    <section class="section section-wrap reviews-section">
+      <div class="section-heading reveal"><div class="eyebrow">ВПЕЧАТЛЕНИЯ</div><h2>Игра, в которую <em>хочется вернуться.</em></h2><p>Примеры отзывов для демонстрации интерфейса — замените их реальными после запуска.</p></div>
+      <div class="review-shell reveal"><div class="review-track" id="reviewTrack">
+        <article class="review-card"><div class="stars">★★★★★</div><blockquote>«Наконец-то шахматный интерфейс, который не отвлекает от самой партии».</blockquote><b>Алексей</b><small>Любитель шахмат</small></article>
+        <article class="review-card"><div class="stars">★★★★★</div><blockquote>«Мне нравится, что оценка хода объясняется человеческим языком».</blockquote><b>Мария</b><small>Играет для развития</small></article>
+        <article class="review-card"><div class="stars">★★★★★</div><blockquote>«Выглядит сдержанно и дорого. Особенно понравилась доска».</blockquote><b>Даниил</b><small>Пользователь демо</small></article>
+      </div><div class="review-controls"><button class="icon-button" id="reviewPrev" aria-label="Предыдущий отзыв">←</button><span id="reviewDots">01 / 03</span><button class="icon-button" id="reviewNext" aria-label="Следующий отзыв">→</button></div></div>
+    </section>
+
+    <section class="section section-wrap faq-section" id="faq">
+      <div class="section-heading reveal"><div class="eyebrow">ВОПРОСЫ И ОТВЕТЫ</div><h2>Коротко о <em>главном.</em></h2></div>
+      <div class="faq-list">
+        <details class="faq-item reveal"><summary>Нужно ли создавать аккаунт?</summary><p>Нет. Демо-версия запускается прямо в браузере. Партии хранятся в текущем сеансе.</p></details>
+        <details class="faq-item reveal"><summary>Можно ли играть вдвоём?</summary><p>Да. Выбери режим «Два игрока», чтобы играть по очереди на одном устройстве.</p></details>
+        <details class="faq-item reveal"><summary>Как работает оценка позиции?</summary><p>В демо используется локальная оценка материала и поиск по дереву ходов. При доступности Stockfish подключается внешний движок.</p></details>
+        <details class="faq-item reveal"><summary>Работает ли сайт на телефоне?</summary><p>Да. Доска адаптируется под экран, поддерживает касания и перетаскивание фигур.</p></details>
+      </div>
+    </section>
+
+    <section class="final-cta section-wrap reveal"><div class="eyebrow">ТВОЙ СЛЕДУЮЩИЙ ХОД</div><h2>Пора выйти <em>на новый уровень.</em></h2><p>Выбери соперника. Сосредоточься. Сделай ход.</p><button class="button button-primary" data-open-game>Начать партию <span>↗</span></button></section>
+  </main>
+
+  <footer class="footer"><div class="section-wrap footer-inner"><a class="brand" href="#home"><span class="brand-mark">V</span><span>VANTAGE<span class="brand-light"> CHESS</span></span></a><p>Каждый ход. На шаг впереди.</p><span>© 2026 Vantage Chess. Учебный проект.</span></div></footer>
+  <button class="back-top" id="backTop" aria-label="Наверх">↑</button>
+
+  <div class="game-overlay" id="gameOverlay" aria-hidden="true">
+    <section class="game-modal" role="dialog" aria-modal="true" aria-labelledby="gameTitle">
+      <div class="game-topbar"><div><div class="eyebrow">VANTAGE ARENA</div><h2 id="gameTitle">Твоя партия</h2></div><button class="icon-button" id="closeGame" aria-label="Закрыть игру">✕</button></div>
+      <div class="game-layout">
+        <div class="board-column">
+          <div class="opponent-line"><span class="player-avatar">♟</span><div><b id="opponentName">Vantage Bot</b><small id="opponentStatus">Готов к партии</small></div><span class="player-rating" id="botRating">—</span></div>
+          <div class="board-frame"><div class="board-coordinates files-top" id="filesTop"></div><div class="chess-board" id="chessBoard" role="grid" aria-label="Шахматная доска"></div><div class="board-coordinates files-bottom" id="filesBottom"></div></div>
+          <div class="player-line"><span class="player-avatar player-avatar-light">♙</span><div><b>Ты</b><small id="playerStatus">Твой ход</small></div><span class="player-rating">YOU</span></div>
+          <div class="board-actions"><button class="button button-ghost button-small" id="undoBtn">↶ Отменить</button><button class="button button-ghost button-small" id="hintBtn">✦ Подсказка</button><button class="button button-ghost button-small" id="flipBtn">⇄ Перевернуть</button></div>
+        </div>
+        <aside class="game-sidebar">
+          <div class="panel-card"><div class="panel-title">ПАРАМЕТРЫ ПАРТИИ</div>
+            <label class="field-label" for="modeSelect">Режим</label><select id="modeSelect"><option value="bot">Против бота</option><option value="local">Два игрока</option></select>
+            <label class="field-label" for="sideSelect">Твоя сторона</label><select id="sideSelect"><option value="w">Белые</option><option value="b">Чёрные</option></select>
+            <label class="field-label" for="levelSelect">Сложность</label><select id="levelSelect"><option value="1">Новичок</option><option value="2">Любитель</option><option value="3" selected>Продвинутый</option><option value="4">Эксперт</option><option value="5">Мастер</option></select>
+            <label class="field-label" for="pieceSelect">Фигуры</label><select id="pieceSelect"><option value="classic">Classic</option><option value="minimal">Minimal</option></select>
+            <button class="button button-primary button-full" id="newGameBtn">Новая партия</button>
+          </div>
+          <div class="panel-card analysis-card"><div class="panel-title">ОЦЕНКА ПОЗИЦИИ <span id="engineStatus" class="engine-status">Локальный анализ</span></div>
+            <div class="eval-wrap"><div class="eval-bar"><div class="eval-fill" id="evalFill"></div></div><div class="eval-number" id="evalNumber">0.0</div></div>
+            <div class="best-move" id="bestMove">Сделай ход, чтобы увидеть анализ.</div>
+            <div class="last-grade" id="lastGrade"><span>◇</span> Ожидаем первый ход</div>
+          </div>
+          <div class="panel-card moves-card"><div class="panel-title">ИСТОРИЯ ХОДОВ <button id="copyPgn" class="text-button">Копировать PGN</button></div><div class="move-list" id="moveList"><span class="empty-moves">Здесь появятся твои ходы</span></div></div>
+        </aside>
+      </div>
+      <div class="game-foot"><span>VANTAGE CHESS</span><span id="gameMessage" aria-live="polite">Партия готова к началу.</span><span>ESC — закрыть</span></div>
+    </section>
+  </div>
+  <div class="promotion-overlay" id="promotionOverlay" aria-hidden="true"><div class="promotion-box"><h3>Превращение пешки</h3><p>Выбери новую фигуру</p><div id="promotionChoices"></div></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
